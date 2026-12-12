@@ -31,11 +31,14 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);isolation:isolate;color:var(--text);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--amber);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#ffd08a}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
 img{max-width:100%;display:block}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/img/bg/neural.gif") center/cover no-repeat;opacity:.6}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,18,32,.55) 0%,rgba(13,18,32,.78) 45%,rgba(13,18,32,.82) 100%)}
+@media (prefers-reduced-motion:reduce){body::before{background-image:url("assets/img/bg/neural-still.jpg")}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:var(--bg);padding:8px 12px;border-radius:var(--radius-s);z-index:10}
 .skip:focus{left:8px}
 
