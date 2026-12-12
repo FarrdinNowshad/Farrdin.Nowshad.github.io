@@ -1,1003 +1,613 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Farrdin Nowshad - Electrical & Electronic Engineer</title>
-  <meta name="description" content="Electrical and Electronic Engineering student at BRAC University specializing in Embedded Systems, IoT, Robotics, and AI-driven solutions.">
-  <meta name="keywords" content="Farrdin Nowshad, Electrical Engineer, Embedded Systems, IoT, Robotics, AI, BRAC University">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farrdin Nowshad · Research in medical AI and wearable sensing</title>
+<meta name="claude:search" content="Personal academic website for Farrdin Nowshad, a research assistant working on medical AI, spiking neural networks and wearable heart-rate sensing. Dark single-page portfolio with research, publications, experience, projects and a pixel-art endless runner game. Similar to an academic homepage or researcher portfolio.">
+<meta name="description" content="Farrdin Nowshad, research assistant at BRAC University. Medical image analysis, spiking neural networks, and skin-tone-aware wearable sensing.">
+<meta property="og:title" content="Farrdin Nowshad">
+<meta property="og:description" content="Research in medical AI, spiking neural networks and wearable optical sensing.">
+<meta property="og:image" content="assets/img/profile/profile-640.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1220;
+  --panel:#141b2d;
+  --panel-2:#1a2338;
+  --line:#26304a;
+  --text:#e6eaf2;
+  --muted:#95a0b8;
+  --amber:#ffb547;
+  --red:#ff6e6e;
+  --green:#5cd68e;
+  --radius-s:6px;
+  --radius-l:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#ffd08a}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:var(--bg);padding:8px 12px;border-radius:var(--radius-s);z-index:10}
+.skip:focus{left:8px}
 
-  <!-- Favicons -->
-  <link href="assets/img/logo/logo.png" rel="icon">
-  <link href="assets/img/logo/logo.png" rel="apple-touch-icon">
+/* layout */
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:72px;max-width:1160px;margin:0 auto;padding:0 32px}
+.side{position:sticky;top:0;height:100vh;padding:56px 0 40px;display:flex;flex-direction:column;gap:28px;overflow-y:auto}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+.side h1{font-size:1.9rem;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+.role{color:var(--muted);margin:8px 0 0;font-size:.98rem;line-height:1.45}
+.nav{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.nav a{display:block;color:var(--muted);text-decoration:none;padding:5px 0 5px 14px;border-left:2px solid var(--line);font-size:.95rem}
+.nav a:hover{color:var(--text)}
+.nav a.active{color:var(--text);border-left-color:var(--amber)}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.92rem;margin-top:auto}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:var(--amber)}
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+main{padding:56px 0 96px;max-width:740px;min-width:0}
+section{padding-top:72px}
+section:first-child{padding-top:0}
+h2{font-size:1.55rem;line-height:1.2;margin:0 0 24px;font-weight:700;letter-spacing:-.01em;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;line-height:1.35;margin:0;font-weight:700}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+ul.plain{margin:8px 0 0;padding-left:20px}
+ul.plain li{margin:4px 0}
+ul.plain li::marker{color:var(--muted)}
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <!-- <link href="assets/vendor/aos/aos.css" rel="stylesheet"> -->
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+/* intro */
+.intro .lede{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:8px 0 28px;max-width:16ch}
+.wave{width:100%;height:64px;margin:0 0 28px;overflow:visible}
+.wave path{fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.4s cubic-bezier(.5,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.wave path{animation:none;stroke-dashoffset:0}}
+.intro p{font-size:1.1rem;max-width:62ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:1.5px solid var(--amber);transition:background .15s,color .15s}
+.btn.primary{background:var(--amber);color:#1b1306}
+.btn.primary:hover{background:#ffc66e;color:#1b1306}
+.btn.ghost{color:var(--amber)}
+.btn.ghost:hover{background:rgba(255,181,71,.1)}
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-  
-  <!-- Futuristic CSS -->
-  <link href="assets/css/futuristic.css" rel="stylesheet">
+/* research threads */
+.thread{padding:22px 0;border-bottom:1px solid var(--line)}
+.thread:last-child{border-bottom:0}
+.thread .when{color:var(--muted);font-size:.92rem;margin:4px 0 10px}
+.thread p{color:#cfd5e2}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 
-  <!-- =======================================================
-  * Template Name: Style
-  * Template URL: https://bootstrapmade.com/style-bootstrap-portfolio-template/
-  * Updated: Jul 02 2025 with Bootstrap v5.3.7
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+/* publications */
+.pubs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.pub{padding-left:18px;border-left:3px solid var(--line)}
+.pub.published{border-left-color:var(--green)}
+.pub.review{border-left-color:var(--amber)}
+.pub .status{font-size:.85rem;font-weight:600;margin-bottom:4px}
+.pub.review .status{color:var(--amber)}
+.pub.published .status{color:var(--green)}
+.pub .title{font-weight:700;line-height:1.4}
+.pub .meta{color:var(--muted);font-size:.95rem;margin-top:2px}
+.pub .finding{font-size:.97rem;color:#cfd5e2;margin:8px 0 0}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.timeline li:last-child{border-bottom:0}
+.timeline .date{color:var(--muted);font-size:.92rem;padding-top:2px}
+.timeline .org{color:var(--muted);font-size:.95rem;margin:2px 0 6px}
+.timeline p{font-size:.97rem;color:#cfd5e2;margin:0}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:baseline}
+.gpa{font-weight:700;font-size:1.05rem}
+.honors{margin-top:18px}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 20px}
+.filters button{font:inherit;font-size:.9rem;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+.filters button:hover{color:var(--text)}
+.filters button[aria-pressed="true"]{color:#1b1306;background:var(--amber);border-color:var(--amber)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.project a{display:block;text-decoration:none;color:var(--text)}
+.project img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-s);background:var(--panel);filter:saturate(.85)}
+.project a:hover img{filter:none;outline:2px solid var(--amber);outline-offset:2px}
+.project .pt{font-weight:600;font-size:.97rem;line-height:1.35;margin-top:10px}
+.project .pc{color:var(--muted);font-size:.85rem}
+.project[hidden]{display:none}
+
+/* skills */
+.skills{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 20px;margin:0}
+.skills dt{color:var(--muted)}
+.skills dd{margin:0}
+
+/* game */
+.game-wrap{position:relative;background:#090d18;border:1px solid var(--line);border-radius:var(--radius-l);overflow:hidden;outline:none}
+.game-wrap:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:10/3;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;cursor:pointer}
+.hud{position:absolute;top:10px;left:14px;right:14px;display:flex;gap:18px;justify-content:flex-end;font-family:Silkscreen,monospace;font-size:13px;color:var(--muted);pointer-events:none}
+.hud b{color:var(--text);font-weight:400}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:rgba(9,13,24,.78)}
+.overlay[hidden]{display:none}
+.overlay .big{font-family:Silkscreen,monospace;font-size:clamp(18px,3.6vw,28px);color:var(--amber);margin:0 0 8px;line-height:1.2}
+.overlay p{font-size:.95rem;color:#cfd5e2;max-width:46ch;margin:0 0 14px}
+.overlay .btn{font-family:Silkscreen,monospace;font-size:14px}
+.pad{display:none;gap:10px;margin-top:12px}
+.pad button{flex:1;font:inherit;font-family:Silkscreen,monospace;font-size:15px;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button:active{background:var(--line)}
+@media (hover:none),(pointer:coarse){.pad{display:flex}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:0;border-radius:2px;background:currentColor}
+.legend .l-red{color:var(--red)}.legend .l-amber{color:var(--amber)}.legend .l-green{color:var(--green)}
+.legend em{font-style:normal;color:var(--muted)}
+
+/* contact */
+.contact-list{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 20px;margin:0}
+.contact-list dt{color:var(--muted)}
+.contact-list dd{margin:0;overflow-wrap:anywhere}
+footer{margin-top:80px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 20px}
+  .side,.side-top>div{min-width:0}
+  .side{position:static;height:auto;padding:36px 0 8px;gap:18px;overflow:visible}
+  .side-top{display:flex;align-items:center;gap:18px}
+  .photo{width:84px;height:84px}
+  .nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:0;margin:0 -20px;padding:0 20px;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{border-left:0;border-bottom:2px solid transparent;padding:12px 12px;white-space:nowrap}
+  .nav a.active{border-bottom-color:var(--amber)}
+  .links{margin-top:0}
+  main{padding-top:32px}
+  section{padding-top:56px}
+  .timeline li{grid-template-columns:1fr;gap:4px}
+  .skills,.contact-list{grid-template-columns:1fr;gap:2px}
+  .skills dd,.contact-list dd{margin-bottom:12px}
+  .hud{font-size:10px;gap:10px;top:6px}
+}
+@media (max-width:640px){
+  .game-wrap{overflow:visible;border-radius:var(--radius-s)}
+  .overlay{position:static;background:var(--bg);padding:14px 0 0;align-items:flex-start;text-align:left}
+  .overlay .big{font-size:18px}
+}
+</style>
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+  <aside class="side">
+    <div class="side-top">
+      <img class="photo" src="assets/img/profile/profile-640.jpg" alt="Portrait of Farrdin Nowshad" width="112" height="112">
+      <div>
+        <h1>Farrdin Nowshad</h1>
+        <p class="role">Research Assistant, BRAC University<br>Dhaka, Bangladesh</p>
+      </div>
+    </div>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#game">Game</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="links">
+      <a href="mailto:fnowshad566@gmail.com">Email</a>
+      <a href="https://orcid.org/0009-0006-4834-8307" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Farrdin-Nowshad" rel="noopener">ResearchGate</a>
+      <a href="https://github.com/FarrdinNowshad" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/farrdin-nowshad/" rel="noopener">LinkedIn</a>
+    </div>
+  </aside>
 
-<body class="index-page">
+  <main id="main">
+    <section id="about" class="intro" aria-label="About">
+      <p class="lede">Medical AI and sensing that hold up outside the lab.</p>
+      <svg class="wave" viewBox="0 0 740 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,49.8 L2,48.0 L4,45.5 L6,42.9 L8,40.6 L10,39.0 L12,38.4 L14,38.8 L16,40.2 L18,42.3 L20,44.7 L22,47.1 L24,49.2 L26,50.7 L28,51.7 L30,52.2 L32,52.3 L34,52.2 L36,51.9 L38,51.5 L40,51.1 L42,50.8 L44,50.6 L46,50.5 L48,50.5 L50,50.6 L52,50.9 L54,51.2 L56,51.7 L58,52.2 L60,52.7 L62,53.2 L64,53.7 L66,54.1 L68,54.5 L70,54.8 L72,55.1 L74,55.3 L76,55.5 L78,55.7 L80,55.8 L82,55.8 L84,55.9 L86,55.8 L88,55.5 L90,54.7 L92,53.0 L94,49.9 L96,44.8 L98,37.6 L100,28.9 L102,20.1 L104,13.2 L106,10.1 L108,11.7 L110,17.5 L112,25.9 L114,34.6 L116,42.1 L118,47.2 L120,50.0 L122,50.7 L124,49.8 L126,48.0 L128,45.5 L130,42.9 L132,40.6 L134,39.0 L136,38.4 L138,38.8 L140,40.2 L142,42.3 L144,44.7 L146,47.1 L148,49.2 L150,50.7 L152,51.7 L154,52.2 L156,52.3 L158,52.2 L160,51.9 L162,51.5 L164,51.1 L166,50.8 L168,50.6 L170,50.5 L172,50.5 L174,50.6 L176,50.9 L178,51.2 L180,51.7 L182,52.2 L184,52.7 L186,53.2 L188,53.7 L190,54.1 L192,54.5 L194,54.8 L196,55.1 L198,55.3 L200,55.5 L202,55.7 L204,55.8 L206,55.8 L208,55.9 L210,55.8 L212,55.5 L214,54.7 L216,53.0 L218,49.9 L220,44.8 L222,37.6 L224,28.9 L226,20.1 L228,13.2 L230,10.1 L232,11.7 L234,17.5 L236,25.9 L238,34.6 L240,42.1 L242,47.2 L244,50.0 L246,50.7 L248,49.8 L250,48.0 L252,45.5 L254,42.9 L256,40.6 L258,39.0 L260,38.4 L262,38.8 L264,40.2 L266,42.3 L268,44.7 L270,47.1 L272,49.2 L274,50.7 L276,51.7 L278,52.2 L280,52.3 L282,52.2 L284,51.9 L286,51.5 L288,51.1 L290,50.8 L292,50.6 L294,50.5 L296,50.5 L298,50.6 L300,50.9 L302,51.2 L304,51.7 L306,52.2 L308,52.7 L310,53.2 L312,53.7 L314,54.1 L316,54.5 L318,54.8 L320,55.1 L322,55.3 L324,55.5 L326,55.7 L328,55.8 L330,55.8 L332,55.9 L334,55.8 L336,55.5 L338,54.7 L340,53.0 L342,49.9 L344,44.8 L346,37.6 L348,28.9 L350,20.1 L352,13.2 L354,10.1 L356,11.7 L358,17.5 L360,25.9 L362,34.6 L364,42.1 L366,47.2 L368,50.0 L370,50.7 L372,49.8 L374,48.0 L376,45.5 L378,42.9 L380,40.6 L382,39.0 L384,38.4 L386,38.8 L388,40.2 L390,42.3 L392,44.7 L394,47.1 L396,49.2 L398,50.7 L400,51.7 L402,52.2 L404,52.3 L406,52.2 L408,51.9 L410,51.5 L412,51.1 L414,50.8 L416,50.6 L418,50.5 L420,50.5 L422,50.6 L424,50.9 L426,51.2 L428,51.7 L430,52.2 L432,52.7 L434,53.2 L436,53.7 L438,54.1 L440,54.5 L442,54.8 L444,55.1 L446,55.3 L448,55.5 L450,55.7 L452,55.8 L454,55.8 L456,55.9 L458,55.8 L460,55.5 L462,54.7 L464,53.0 L466,49.9 L468,44.8 L470,37.6 L472,28.9 L474,20.1 L476,13.2 L478,10.1 L480,11.7 L482,17.5 L484,25.9 L486,34.6 L488,42.1 L490,47.2 L492,50.0 L494,50.7 L496,49.8 L498,48.0 L500,45.5 L502,42.9 L504,40.6 L506,39.0 L508,38.4 L510,38.8 L512,40.2 L514,42.3 L516,44.7 L518,47.1 L520,49.2 L522,50.7 L524,51.7 L526,52.2 L528,52.3 L530,52.2 L532,51.9 L534,51.5 L536,51.1 L538,50.8 L540,50.6 L542,50.5 L544,50.5 L546,50.6 L548,50.9 L550,51.2 L552,51.7 L554,52.2 L556,52.7 L558,53.2 L560,53.7 L562,54.1 L564,54.5 L566,54.8 L568,55.1 L570,55.3 L572,55.5 L574,55.7 L576,55.8 L578,55.8 L580,55.9 L582,55.8 L584,55.5 L586,54.7 L588,53.0 L590,49.9 L592,44.8 L594,37.6 L596,28.9 L598,20.1 L600,13.2 L602,10.1 L604,11.7 L606,17.5 L608,25.9 L610,34.6 L612,42.1 L614,47.2 L616,50.0 L618,50.7 L620,49.8 L622,48.0 L624,45.5 L626,42.9 L628,40.6 L630,39.0 L632,38.4 L634,38.8 L636,40.2 L638,42.3 L640,44.7 L642,47.1 L644,49.2 L646,50.7 L648,51.7 L650,52.2 L652,52.3 L654,52.2 L656,51.9 L658,51.5 L660,51.1 L662,50.8 L664,50.6 L666,50.5 L668,50.5 L670,50.6 L672,50.9 L674,51.2 L676,51.7 L678,52.2 L680,52.7 L682,53.2 L684,53.7 L686,54.1 L688,54.5 L690,54.8 L692,55.1 L694,55.3 L696,55.5 L698,55.7 L700,55.8 L702,55.8 L704,55.9 L706,55.8 L708,55.5 L710,54.7 L712,53.0 L714,49.9 L716,44.8 L718,37.6 L720,28.9 L722,20.1 L724,13.2 L726,10.1 L728,11.7 L730,17.5 L732,25.9 L734,34.6 L736,42.1 L738,47.2 L740,50.0" style="--len:1184"/></svg>
+      <p>I'm an electrical and electronic engineer and a research assistant at BRAC University in Dhaka. My work asks whether a model or a sensor still works when conditions change: a histopathology classifier moved to datasets it was never tuned on, a spiking network given more timesteps than it actually uses, a wrist heart-rate sensor worn on darker skin.</p>
+      <p>Before this I was at the Health Informatics Research Lab, Daffodil International University, where I led first-author work on spiking neural networks and robust histopathology classification. I'm applying to PhD programs in medical AI and biomedical sensing.</p>
+      <div class="actions">
+        <a class="btn primary" href="assets/docs/Farrdin_Nowshad_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="btn ghost" href="mailto:fnowshad566@gmail.com">Email me</a>
+      </div>
+    </section>
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+    <section id="research">
+      <h2>Research</h2>
+      <p class="muted">Representation learning and generalization in neural networks, spiking neural networks, trustworthy and interpretable AI, medical image analysis, and deep learning for cancer diagnostics.</p>
 
-      <a href="index.html" class="logo d-flex align-items-center">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.jpg" alt="Logo"> -->
-        <!-- Uncomment the line below if you also wish to use an text logo -->
-        <!-- <h1 class="sitename">Style</h1>  -->
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-
-        <div class="profile-img">
-          <img src="assets/img/profile/profile-square-1.jpg" alt="" class="img-fluid rounded-circle">
-        </div>
-
-        <a href="index.html" class="logo d-flex align-items-center justify-content-center active">
-          <!-- Uncomment the line below if you also wish to use an image logo -->
-          <!-- <img src="assets/img/logo.webp" alt=""> -->
-          <h1 class="sitename">Farrdin Nowshad</h1>
-        </a>
-
-        <div class="social-links text-center">
-          <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" class="google-plus"><i class="bi bi-skype"></i></a>
-          <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
-        </div>
-
-        <ul>
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#resume">Resume</a></li>
-          <li><a href="#certificates">Certificates</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#contact">Contact</a></li>
+      <article class="thread">
+        <h3>Skin-tone-aware wearable heart-rate sensing</h3>
+        <p class="when">BRAC University · Oct 2026 to present</p>
+        <p>Wrist PPG sensors read heart rate by shining light into the skin, and melanin absorbs part of that light. I'm modelling how much, and building a sensor that compensates.</p>
+        <ul class="plain">
+          <li>Monte Carlo light-transport simulation (MCmatlab) of a layered wrist model, sweeping epidermal melanin from 3% to 42% melanosome volume fraction at the MAX30101's green, red and infrared wavelengths (about 537, 660 and 880 nm).</li>
+          <li>A custom MAX30101 wrist prototype with adaptive LED current and gain control driven by signal quality. Sensors procured; a government research-funding proposal is submitted.</li>
+          <li>A CNN that estimates skin tone from standardized wrist photographs, trained on colourimeter-derived labels with participant-level splits.</li>
+          <li>A planned validation study of heart-rate error across South Asian skin tones, using CIELAB and ITA° measurements and a Polar H10 chest-strap ECG as reference.</li>
         </ul>
-        <button id="edit-btn" class="btn btn-outline-primary">Edit</button>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
+        <div class="tags"><span class="tag">Biomedical optics</span><span class="tag">PPG</span><span class="tag">Embedded sensing</span><span class="tag">Fairness</span></div>
+      </article>
 
-    </div>
-  </header>
+      <article class="thread">
+        <h3>How spiking neural networks use time</h3>
+        <p class="when">Health Informatics Research Lab · 2026</p>
+        <p>Anytime-trained SNNs are meant to improve as they run for more timesteps. On histopathology data, I found their feature representations settle by about timestep 4 of 16, with consecutive-timestep cosine similarity reaching 0.998 or higher. Running from t = 4 to t = 16 raises cumulative synaptic operations from about 1.5× to 6.5× an equivalent ANN, for only 0.014 (BACH) and 0.034 (MHIST) more AUC.</p>
+        <div class="tags"><span class="tag">Spiking neural networks</span><span class="tag">Representation dynamics</span><span class="tag">Efficiency</span></div>
+      </article>
 
-  <main class="main">
+      <article class="thread">
+        <h3>Robust and interpretable medical image classification</h3>
+        <p class="when">Health Informatics Research Lab and BRAC University · 2025 to 2026</p>
+        <p>Res-MSHRA is a variance-aware hybrid-attention classifier evaluated, unmodified, on 11,461 images from three independent histopathology datasets: AUC 0.973 on BreaKHis, 0.986 on BACH and 0.944 on MHIST. A 24-comparison ablation with paired 95% confidence intervals showed test-time augmentation was the only component with a reproducible gain.</p>
+        <p>For my capstone, with Ahsania Mission Cancer Hospital, I built a thermography pipeline for non-invasive breast-cancer screening (AUC 0.97, 91.5% sensitivity, 94.5% specificity on a balanced 400-image validation set) and deployed it on a Raspberry Pi 5 for on-device inference.</p>
+        <div class="tags"><span class="tag">Histopathology</span><span class="tag">Thermography</span><span class="tag">Explainable AI</span><span class="tag">Edge deployment</span></div>
+      </article>
+    </section>
 
-    <!-- About Section -->
-    <section id="about" class="about section">
+    <section id="publications">
+      <h2>Publications</h2>
+      <ol class="pubs">
+        <li class="pub review">
+          <div class="status">Under review · Diagnostic Pathology, 2026</div>
+          <div class="title">Temporal Representation Stabilization in Anytime Spiking Neural Networks: Quantifying Feature Dynamics and Computational Redundancy in Histopathology</div>
+          <div class="meta">Nowshad, F., et al.</div>
+        </li>
+        <li class="pub review">
+          <div class="status">Under review · Scientific Reports, 2026</div>
+          <div class="title">A Variance-Aware Residual Multi-Scale Hybrid Attention Framework for Robust Cross-Dataset Histopathology Classification</div>
+          <div class="meta">Nowshad, F., et al.</div>
+        </li>
+        <li class="pub published">
+          <div class="status">Published · IAC 2025</div>
+          <div class="title">Energy-Optimized UAV Package Delivery System: Integrating Barometric Sensing and GPS for Reduced Hovering Time and Enhanced Operational Efficiency</div>
+          <div class="meta">Nowshad, F., et al. · <a href="https://doi.org/10.52202/083085-0006" rel="noopener">doi:10.52202/083085-0006</a></div>
+        </li>
+      </ol>
+    </section>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline" reversed>
+        <li>
+          <div class="date">Oct 2026 – present</div>
+          <div><h3>Research Assistant</h3><p class="org">BRAC University</p><p>Skin-tone-aware wrist PPG: light-transport simulation, sensor prototype and validation study design.</p></div>
+        </li>
+        <li>
+          <div class="date">Jan – Sep 2026</div>
+          <div><h3>Research Assistant (part-time)</h3><p class="org"><a href="https://hirl.daffodilvarsity.edu.bd/" rel="noopener">Health Informatics Research Lab</a>, Daffodil International University</p><p>Deep learning and spiking neural networks for medical image analysis, with controlled ablations, statistical testing, explainability and leakage-free cross-dataset evaluation.</p></div>
+        </li>
+        <li>
+          <div class="date">Jan 2025 – Jan 2026</div>
+          <div><h3>Capstone: smart early-stage breast-cancer screening</h3><p class="org">BRAC University, with Ahsania Mission Cancer Hospital</p><p>Contactless thermography screening with transfer learning, deployed on a Raspberry Pi 5.</p></div>
+        </li>
+        <li>
+          <div class="date">Jan 2023 – Mar 2025</div>
+          <div><h3>Founding member and avionics sub-team lead, RaptorX</h3><p class="org"><a href="https://lasset.vercel.app/people" rel="noopener">Laboratory of Space System Engineering and Technology</a>, BRAC University</p><p>Led avionics for the IMechE UAS Challenge 2024. Built an ESP32 package-delivery system with barometric sensing, GPS, encoder feedback and fuzzy control.</p></div>
+        </li>
+        <li>
+          <div class="date">Jul – Oct 2024</div>
+          <div><h3>Student Tutor</h3><p class="org"><a href="https://engineering.bracu.ac.bd/tutoring-and-assistantship" rel="noopener">BRAC University</a></p><p>Taught EEE103 (Introduction to C Programming) and EEE203 (AC Circuit Analysis); helped with lab supervision and grading.</p></div>
+        </li>
+        <li>
+          <div class="date">2022 – 2026</div>
+          <div><h3>Senior Executive</h3><p class="org"><a href="https://bracurobu.com/" rel="noopener">BRAC University Robotics Club</a></p><p>Rose from member to senior executive; ran robotics workshops and mentored competition teams.</p></div>
+        </li>
+      </ol>
+    </section>
 
-        <div class="row">
-          <div class="col-lg-12 text-center mb-5" data-aos="fade-down" data-aos-delay="100">
-            <div class="profile-image-wrapper d-inline-block">
-              <div class="profile-image">
-                <img src="assets/img/profile/profile-square-1.jpg" alt="Profile" class="img-fluid">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="200">
-            <div class="about-content">
-              <div class="intro">
-                <h2>Hi, I'm Farrdin -<br>an Electrical and Electronic <span class="typed" data-typed-items="Engineer, Researcher, Innovator"></span></h2>
-                <p class="editable" data-key="about-description">I'm a dedicated Electrical and Electronic Engineering student at BRAC University (CGPA: 3.68/4.0) with expertise in Embedded Systems, IoT, Robotics, VLSI, and AI. Currently working on a smart breast cancer screening system using infrared thermography and deep learning. I've led avionics teams, taught robotics, and developed energy-efficient UAV systems presented at international conferences.</p>
-              </div>
-
-              <div class="skills-grid">
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="400">
-                  <div class="skill-icon">
-                    <i class="bi bi-cpu"></i>
-                  </div>
-                  <h4>Embedded Systems & IoT</h4>
-                  <p>Expert in Arduino, ESP32, Raspberry Pi, Jetson Nano for robotics and IoT applications</p>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="450">
-                  <div class="skill-icon">
-                    <i class="bi bi-robot"></i>
-                  </div>
-                  <h4>Robotics & AI</h4>
-                  <p>Experience in UAVs, robotic arms, deep learning for healthcare and automation</p>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="500">
-                  <div class="skill-icon">
-                    <i class="bi bi-lightning-charge"></i>
-                  </div>
-                  <h4>Power Electronics</h4>
-                  <p>Circuit design, power systems, motor control, and energy-efficient solutions</p>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <div class="skill-icon">
-                    <i class="bi bi-diagram-3"></i>
-                  </div>
-                  <h4>VLSI Design</h4>
-                  <p>Digital circuit design, FPGA development, and integrated circuit systems</p>
-                </div>
-              </div>
-
-              <div class="journey-timeline" data-aos="fade-up" data-aos-delay="300">
-                <div class="timeline-item">
-                  <div class="year">2021</div>
-                  <div class="description">Started B.Sc. in Electrical & Electronic Engineering at BRAC University</div>
-                </div>
-                <div class="timeline-item">
-                  <div class="year">2023</div>
-                  <div class="description">Sub-Team Lead Avionics at BRACU RaptorX - IMechE UAS Challenge</div>
-                </div>
-                <div class="timeline-item">
-                  <div class="year">2024</div>
-                  <div class="description">Student Tutor at BRAC University & Senior Executive at Robotics Club</div>
-                </div>
-              </div>
-
-              <div class="cta-section" data-aos="fade-up" data-aos-delay="400">
-                <div class="fun-fact">
-                  <span class="emoji">🤖</span>
-                  <span class="text">Robotics enthusiast based in Dhaka, Bangladesh</span>
-                </div>
-                <div class="action-buttons">
-                  <a href="#portfolio" class="btn btn-primary">View My Projects</a>
-                  <a href="#contact" class="btn btn-outline">Get In Touch</a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-
+    <section id="education">
+      <h2>Education</h2>
+      <div class="edu">
+        <h3>BSc in Electrical and Electronic Engineering</h3>
+        <span class="gpa">CGPA 3.68 / 4.00</span>
+        <span class="muted">BRAC University, Dhaka</span>
+        <span class="muted">Oct 2021 – Jan 2026</span>
       </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row">
-          <div class="col-lg-8">
-            <div class="skills-grid">
-              <div class="row g-4">
-                <div class="col-md-6" data-aos="flip-left" data-aos-delay="200">
-                  <div class="skill-card">
-                    <div class="skill-header">
-                      <i class="bi bi-code-slash"></i>
-                      <h3>Programming & Tools</h3>
-                    </div>
-                    <div class="skills-animation">
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">C/C++</span>
-                          <span class="skill-percentage">90%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">Python</span>
-                          <span class="skill-percentage">85%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">MATLAB</span>
-                          <span class="skill-percentage">80%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div><!-- End Programming Card -->
-                </div>
-
-                <div class="col-md-6" data-aos="flip-left" data-aos-delay="300">
-                  <div class="skill-card">
-                    <div class="skill-header">
-                      <i class="bi bi-cpu"></i>
-                      <h3>Embedded Systems & IoT</h3>
-                    </div>
-                    <div class="skills-animation">
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">Arduino/ESP32</span>
-                          <span class="skill-percentage">95%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">Raspberry Pi</span>
-                          <span class="skill-percentage">88%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">MicroPython</span>
-                          <span class="skill-percentage">82%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div><!-- End Embedded Card -->
-                </div>
-
-                <div class="col-md-6" data-aos="flip-left" data-aos-delay="400">
-                  <div class="skill-card">
-                    <div class="skill-header">
-                      <i class="bi bi-tools"></i>
-                      <h3>CAD & Simulation Tools</h3>
-                    </div>
-                    <div class="skills-animation">
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">Altium Designer</span>
-                          <span class="skill-percentage">85%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">AutoCAD</span>
-                          <span class="skill-percentage">80%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">Fusion 360</span>
-                          <span class="skill-percentage">78%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div><!-- End CAD Tools Card -->
-                </div>
-
-                <div class="col-md-6" data-aos="flip-left" data-aos-delay="450">
-                  <div class="skill-card">
-                    <div class="skill-header">
-                      <i class="bi bi-gear"></i>
-                      <h3>Engineering Tools</h3>
-                    </div>
-                    <div class="skills-animation">
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">Cadence</span>
-                          <span class="skill-percentage">82%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">PSIM</span>
-                          <span class="skill-percentage">75%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-
-                      <div class="skill-item">
-                        <div class="skill-info">
-                          <span class="skill-name">CodeVision AVR</span>
-                          <span class="skill-percentage">80%</span>
-                        </div>
-                        <div class="skill-bar progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div><!-- End Engineering Tools Card -->
-                </div>
-              </div>
-            </div><!-- End Skills Grid -->
-          </div>
-
-          <div class="col-lg-4">
-            <div class="skills-summary" data-aos="fade-left" data-aos-delay="200">
-              <h3>Professional Expertise</h3>
-              <p>Specialized in Embedded Systems, IoT, Robotics, and AI-driven solutions with hands-on experience in UAV development, smart healthcare systems, and power electronics.</p>
-
-              <div class="summary-stats">
-                <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
-                  <div class="stat-circle">
-                    <i class="bi bi-mortarboard"></i>
-                  </div>
-                  <div class="stat-info">
-                    <span class="stat-number">3.68</span>
-                    <span class="stat-label">CGPA (BRAC Univ)</span>
-                  </div>
-                </div>
-
-                <div class="stat-item" data-aos="zoom-in" data-aos-delay="400">
-                  <div class="stat-circle">
-                    <i class="bi bi-diagram-3"></i>
-                  </div>
-                  <div class="stat-info">
-                    <span class="stat-number">15+</span>
-                    <span class="stat-label">Projects Completed</span>
-                  </div>
-                </div>
-
-                <div class="stat-item" data-aos="zoom-in" data-aos-delay="500">
-                  <div class="stat-circle">
-                    <i class="bi bi-award"></i>
-                  </div>
-                  <div class="stat-info">
-                    <span class="stat-number">4</span>
-                    <span class="stat-label">Certifications</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="skills-badges" data-aos="fade-up" data-aos-delay="600">
-                <h4>Certifications & Awards</h4>
-                <div class="badge-list">
-                  <div class="skill-badge">IMechE UAS Challenge 2024</div>
-                  <div class="skill-badge">Tech Spectra 2023</div>
-                  <div class="skill-badge">National Debate 2014</div>
-                  <div class="skill-badge">IELTS Certified</div>
-                </div>
-              </div>
-            </div><!-- End Skills Summary -->
-          </div>
-        </div>
-
+      <div class="honors">
+        <h3>Honors</h3>
+        <ul class="plain">
+          <li>Vice Chancellor's List, Fall 2024</li>
+          <li>Dean's List, Spring 2022, Summer 2023 and Summer 2024</li>
+          <li>IMechE UAS Challenge 2024, with BRACU RaptorX</li>
+        </ul>
       </div>
+    </section>
 
-    </section><!-- /Skills Section -->
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-      <!-- Section Title -->
-      <div class="container section-title">
-        <h2>Resume</h2>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-            <div class="experience-section">
-              <div class="section-header">
-                <h2><i class="bi bi-briefcase"></i> Professional Journey</h2>
-              </div>
-
-              <div class="experience-cards">
-                <div class="experience-card" data-aos="zoom-in" data-aos-delay="300">
-                  <div class="card-header">
-                    <div class="role-info">
-                      <h3>Student Tutor</h3>
-                      <h4>BRAC University</h4>
-                    </div>
-                    <span class="duration">July 2024 - October 2024</span>
-                  </div>
-                  <div class="card-body">
-                    <p>Instructed students in Electrical and Electronic Engineering courses (EEE103- Introduction to C Programming, EEE203- AC Circuit Analysis). Assisted faculty with lab supervision, grading, and project-based learning support. Guided students in debugging embedded systems code.</p>
-                    <ul class="achievements">
-                      <li>Taught C programming fundamentals</li>
-                      <li>Supervised lab sessions and grading</li>
-                      <li>Provided debugging assistance for embedded systems</li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="experience-card" data-aos="zoom-in" data-aos-delay="400">
-                  <div class="card-header">
-                    <div class="role-info">
-                      <h3>Sub-Team Lead, Avionics</h3>
-                      <h4>BRACU RaptorX – UAS Project</h4>
-                    </div>
-                    <span class="duration">Jan 2023 - Mar 2025</span>
-                  </div>
-                  <div class="card-body">
-                    <p>Led the avionics sub-team in IMechE UAS Challenge 2024, focusing on unmanned aerial system development and competition preparation.</p>
-                  </div>
-                </div>
-
-                <div class="experience-card" data-aos="zoom-in" data-aos-delay="500">
-                  <div class="card-header">
-                    <div class="role-info">
-                      <h3>Senior Executive</h3>
-                      <h4>BRAC University Robotics Club</h4>
-                    </div>
-                    <span class="duration">Jul 2024 - Present</span>
-                  </div>
-                  <div class="card-body">
-                    <p>Instructor at the club's "Basics of Robotics" program, focusing on IoT applications and motor control. Conducted workshops and mentored junior members.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-            <div class="education-section">
-              <div class="section-header">
-                <h2><i class="bi bi-mortarboard"></i> Academic Journey</h2>
-              </div>
-
-              <div class="education-timeline">
-                <div class="timeline-track"></div>
-
-                <div class="education-item" data-aos="slide-up" data-aos-delay="300">
-                  <div class="timeline-marker"></div>
-                  <div class="education-content">
-                    <div class="degree-header">
-                      <h3>Bachelor of Science, Electrical and Electronic Engineering</h3>
-                      <span class="year">Expected: January 2026</span>
-                    </div>
-                    <h4 class="institution">BRAC University — Dhaka, Bangladesh</h4>
-                    <p>CGPA: 3.68 / 4.0 (3.86 in last 3 semesters). Focus on Embedded Systems, IoT, Robotics, Control Systems, and Power Electronics.</p>
-                  </div>
-                </div>
-
-                <div class="education-item" data-aos="slide-up" data-aos-delay="400">
-                  <div class="timeline-marker"></div>
-                  <div class="education-content">
-                    <div class="degree-header">
-                      <h3>High School Diploma</h3>
-                      <span class="year">Graduated</span>
-                    </div>
-                    <h4 class="institution">School Education</h4>
-                    <p>Completed secondary education with strong foundation in mathematics and science.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+    <section id="projects">
+      <h2>Engineering projects</h2>
+      <p class="muted">Undergraduate design projects. Each opens the full report as a PDF.</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="digital" aria-pressed="false">Digital and VLSI</button>
+        <button type="button" data-f="robotics" aria-pressed="false">Robotics</button>
+        <button type="button" data-f="electronics" aria-pressed="false">Circuits and systems</button>
       </div>
+      <ul class="projects">
+        <li class="project" data-cat="digital"><a href="Projects/Design%20and%20Implementation%20of%20a%20Digital%20Alarm%20Clock%20Using%20Verilog..pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/digital-alarm-clock-in-verilog.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Digital Alarm Clock in Verilog</div><div class="pc">Digital and VLSI · PDF report</div></a></li>
+        <li class="project" data-cat="digital"><a href="Projects/DLD%20Based%20Vanding%20Machine..pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/dld-based-vending-machine.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">DLD-Based Vending Machine</div><div class="pc">Digital and VLSI · PDF report</div></a></li>
+        <li class="project" data-cat="digital"><a href="Projects/Electric%20Voting%20Machine.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/electric-voting-machine.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Electric Voting Machine</div><div class="pc">Digital and VLSI · PDF report</div></a></li>
+        <li class="project" data-cat="robotics"><a href="Projects/Design%20and%20Implementation%20of%20a%20Wi-Fi%20BOT%20with%20Real-time%20Camera%20Feed.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/wi-fi-bot-with-real-time-camera-feed.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Wi-Fi Bot with Real-time Camera Feed</div><div class="pc">Robotics · PDF report</div></a></li>
+        <li class="project" data-cat="robotics"><a href="Projects/ENERGY-OPTIMIZED%20UAV%20PACKAGE%20DELIVERY%20SYSTEM.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/energy-optimized-uav-package-delivery.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Energy-Optimized UAV Package Delivery</div><div class="pc">Robotics · PDF report</div></a></li>
+        <li class="project" data-cat="electronics"><a href="Projects/Design%20and%20Implementation%20of%20a%20Multistage%20BJT%20Audio%20Power%20Amplifier.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/multistage-bjt-audio-power-amplifier.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Multistage BJT Audio Power Amplifier</div><div class="pc">Circuits and systems · PDF report</div></a></li>
+        <li class="project" data-cat="electronics"><a href="Projects/Design%20and%20Implementation%20of%20an%20AC-DC%20Converter%20circuit%20to%20operate%20a%20DC%20Motor.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/ac-dc-converter-for-dc-motor-drive.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">AC-DC Converter for DC Motor Drive</div><div class="pc">Circuits and systems · PDF report</div></a></li>
+        <li class="project" data-cat="electronics"><a href="Projects/Designing%20an%20Electrical%20Service%20System%20by%20using%20AUTOCAD.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/electrical-service-system-in-autocad.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Electrical Service System in AutoCAD</div><div class="pc">Circuits and systems · PDF report</div></a></li>
+        <li class="project" data-cat="electronics"><a href="Projects/Password-Protected%20Door%20lock%20Using%20ATMega32.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/password-protected-door-lock.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Password-Protected Door Lock (ATmega32)</div><div class="pc">Circuits and systems · PDF report</div></a></li>
+        <li class="project" data-cat="electronics"><a href="Projects/Simulation%20and%20Analysis%20of%20Multi-Component%20Message%20Signal%20Processing%20in%20a%20Radar%20Channel%20Using%20MATLAB.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/signal-processing-in-matlab.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Radar Channel Signal Processing in MATLAB</div><div class="pc">Circuits and systems · PDF report</div></a></li>
+        <li class="project" data-cat="electronics"><a href="Projects/IoT-Based%20Home%20Weather%20Station.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/iot-based-home-weather-station.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">IoT-Based Home Weather Station</div><div class="pc">Circuits and systems · PDF report</div></a></li>
+        <li class="project" data-cat="electronics"><a href="Projects/Control%20Systems%20Project%20Temperature%20Project.pdf" target="_blank" rel="noopener"><img src="assets/img/thumbs/control-systems-temperature-project.jpg" alt="" loading="lazy" width="560" height="420"><div class="pt">Control Systems Temperature Project</div><div class="pc">Circuits and systems · PDF report</div></a></li>
+      </ul>
+    </section>
 
-    </section><!-- /Resume Section -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Programming</dt><dd>Python, C/C++, MATLAB</dd>
+        <dt>Machine learning</dt><dd>PyTorch, scikit-learn, OpenCV, spiking neural networks, computer vision, explainable AI</dd>
+        <dt>Simulation</dt><dd>MCmatlab, COMSOL, SCAPS-1D</dd>
+        <dt>Embedded and IoT</dt><dd>Raspberry Pi, Jetson Nano, Arduino, ESP32</dd>
+        <dt>Engineering tools</dt><dd>Cadence, Altium, PSIM, AutoCAD, Fusion 360</dd>
+      </dl>
+    </section>
 
-    <!-- Certificates Section -->
-    <section id="certificates" class="certificates section">
-
-      <!-- Section Title -->
-      <div class="container section-title">
-        <h2>Certificates</h2>
-        <p>Professional certifications and achievements</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row g-4">
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="certificate-item">
-              <div class="certificate-icon">
-                <i class="bi bi-award"></i>
-              </div>
-              <h3>IMechE UAS Challenge 2024</h3>
-              <p>Institution of Mechanical Engineers</p>
-              <span class="certificate-date">2024</span>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="certificate-item">
-              <div class="certificate-icon">
-                <i class="bi bi-award"></i>
-              </div>
-              <h3>Tech Spectra 2023</h3>
-              <p>Technology Competition</p>
-              <span class="certificate-date">2023</span>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="certificate-item">
-              <div class="certificate-icon">
-                <i class="bi bi-award"></i>
-              </div>
-              <h3>National Debate Competition 2014</h3>
-              <p>Debate Championship</p>
-              <span class="certificate-date">2014</span>
-            </div>
-          </div>
-
+    <section id="game">
+      <h2>Keep running</h2>
+      <p>A small game about application season. Jump over rejections and deadlines, duck under failures, and grab stability when you see it.</p>
+      <div class="game-wrap" id="gameWrap" tabindex="0" aria-label="Keep running game. Space or up arrow to jump, down arrow to duck.">
+        <canvas id="gameCanvas" width="800" height="240"></canvas>
+        <div class="hud" aria-hidden="true"><span>Distance <b id="hDist">0</b></span><span>Stability <b id="hStab">0</b></span><span>Best <b id="hBest">0</b></span></div>
+        <div class="overlay" id="ov">
+          <p class="big" id="ovTitle">Keep running</p>
+          <p id="ovText">Space or ↑ to jump, ↓ to duck. On a phone, tap the game to jump or use the buttons below it.</p>
+          <button class="btn primary" id="ovBtn" type="button">Start running</button>
         </div>
-
       </div>
-
-    </section><!-- /Certificates Section -->
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section">
-
-      <!-- Section Title -->
-      <div class="container section-title">
-        <h2>Portfolio</h2>
-        <p>Engineering projects in Embedded Systems, Robotics, IoT, and Power Electronics</p>
-      </div><!-- End Section Title -->
-
-      <div class="container-fluid" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="200">
-            <li data-filter="*" class="filter-active">
-              <i class="bi bi-grid-3x3"></i> All Projects
-            </li>
-            <li data-filter=".filter-vlsi">
-              VLSI
-            </li>
-            <li data-filter=".filter-robotics">
-              Robotics
-            </li>
-            <li data-filter=".filter-electronics">
-              Electronics
-            </li>
-          </ul>
-
-          <div class="row g-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
-
-            <!-- VLSI Projects -->
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-vlsi">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Digital Alarm Clock in Verilog.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">VLSI</div>
-                      <h3 class="entry-title">Digital Alarm Clock in Verilog</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Design and Implementation of a Digital Alarm Clock Using Verilog..pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Digital Alarm Clock in Verilog.jpg" class="glightbox" data-gallery="portfolio-gallery-vlsi">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-vlsi">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/DLD Based Vending Machine.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">VLSI</div>
-                      <h3 class="entry-title">DLD Based Vending Machine</h3>
-                      <div class="entry-links">
-                        <a href="Projects/DLD Based Vanding Machine..pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/DLD Based Vending Machine.jpg" class="glightbox" data-gallery="portfolio-gallery-vlsi">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-vlsi">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Electric Voting Machine.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">VLSI</div>
-                      <h3 class="entry-title">Electric Voting Machine</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Electric Voting Machine.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Electric Voting Machine.jpg" class="glightbox" data-gallery="portfolio-gallery-vlsi">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <!-- Robotics Projects -->
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-robotics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Wi-Fi BOT with Real-time Camera Feed.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Robotics</div>
-                      <h3 class="entry-title">Wi-Fi BOT with Real-time Camera Feed</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Design and Implementation of a Wi-Fi BOT with Real-time Camera Feed.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Wi-Fi BOT with Real-time Camera Feed.jpg" class="glightbox" data-gallery="portfolio-gallery-robotics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-robotics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Energy-Optimized UAV Package Delivery.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Robotics</div>
-                      <h3 class="entry-title">Energy-Optimized UAV Package Delivery</h3>
-                      <div class="entry-links">
-                        <a href="Projects/ENERGY-OPTIMIZED UAV PACKAGE DELIVERY SYSTEM.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Energy-Optimized UAV Package Delivery.jpg" class="glightbox" data-gallery="portfolio-gallery-robotics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <!-- Electronics Projects -->
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-electronics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Multistage BJT Audio Power Amplifier.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Electronics</div>
-                      <h3 class="entry-title">Multistage BJT Audio Power Amplifier</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Design and Implementation of a Multistage BJT Audio Power Amplifier.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Multistage BJT Audio Power Amplifier.jpg" class="glightbox" data-gallery="portfolio-gallery-electronics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-electronics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/AC-DC Converter for DC Motor Drive.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Electronics</div>
-                      <h3 class="entry-title">AC-DC Converter for DC Motor Drive</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Design and Implementation of an AC-DC Converter circuit to operate a DC Motor.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/AC-DC Converter for DC Motor Drive.jpg" class="glightbox" data-gallery="portfolio-gallery-electronics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-electronics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Electrical Service System in AutoCAD.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Electronics</div>
-                      <h3 class="entry-title">Electrical Service System in AutoCAD</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Designing an Electrical Service System by using AUTOCAD.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Electrical Service System in AutoCAD.jpg" class="glightbox" data-gallery="portfolio-gallery-electronics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-electronics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Password-Protected Door Lock.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Electronics</div>
-                      <h3 class="entry-title">Password-Protected Door Lock</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Password-Protected Door lock Using ATMega32.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Password-Protected Door Lock.jpg" class="glightbox" data-gallery="portfolio-gallery-electronics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-electronics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Signal Processing in MATLAB.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Electronics</div>
-                      <h3 class="entry-title">Signal Processing in MATLAB</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Simulation and Analysis of Multi-Component Message Signal Processing in a Radar Channel Using MATLAB.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Signal Processing in MATLAB.jpg" class="glightbox" data-gallery="portfolio-gallery-electronics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-electronics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/IoT-Based Home Weather Station.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Electronics</div>
-                      <h3 class="entry-title">IoT-Based Home Weather Station</h3>
-                      <div class="entry-links">
-                        <a href="Projects/IoT-Based Home Weather Station.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/IoT-Based Home Weather Station.jpg" class="glightbox" data-gallery="portfolio-gallery-electronics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-            <div class="col-xl-3 col-lg-4 col-md-6 portfolio-item isotope-item filter-electronics">
-              <article class="portfolio-entry">
-                <figure class="entry-image">
-                  <img src="assets/img/portfolio/Control Systems Temperature Project.jpg" class="img-fluid" alt="" loading="lazy">
-                  <div class="entry-overlay">
-                    <div class="overlay-content">
-                      <div class="entry-meta">Electronics</div>
-                      <h3 class="entry-title">Control Systems Temperature Project</h3>
-                      <div class="entry-links">
-                        <a href="Projects/Control Systems Project Temperature Project.pdf" target="_blank">
-                          <i class="bi bi-file-pdf"></i>
-                        </a>
-                        <a href="assets/img/portfolio/Control Systems Temperature Project.jpg" class="glightbox" data-gallery="portfolio-gallery-electronics">
-                          <i class="bi bi-arrows-angle-expand"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </figure>
-              </article>
-            </div>
-
-          </div><!-- End Portfolio Container -->
-
-        </div>
-
+      <div class="pad" aria-hidden="true">
+        <button type="button" id="padDuck">Duck</button>
+        <button type="button" id="padJump">Jump</button>
       </div>
+      <div class="legend"><span class="l-red">Rejection <em>(jump)</em></span><span class="l-amber">Deadline <em>(jump)</em></span><span class="l-red">Failure and Reviewer 2 <em>(duck)</em></span><span class="l-green">Stability <em>(collect)</em></span></div>
+    </section>
 
-    </section><!-- /Portfolio Section -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title">
-        <h2>Contact</h2>
-        <p>Get in touch for collaborations, projects, or opportunities in Embedded Systems, Robotics, and IoT</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-5">
-            <div class="info-box" data-aos="fade-up" data-aos-delay="200">
-              <h3>Contact Info</h3>
-              <p>Feel free to reach out for project collaborations, robotics discussions, or engineering opportunities. Always open to innovative ideas!</p>
-
-              <div class="info-item" data-aos="fade-up" data-aos-delay="300">
-                <div class="icon-box">
-                  <i class="bi bi-geo-alt"></i>
-                </div>
-                <div class="content">
-                  <h4>Location</h4>
-                  <p>Dhaka, Bangladesh</p>
-                </div>
-              </div>
-
-              <div class="info-item" data-aos="fade-up" data-aos-delay="400">
-                <div class="icon-box">
-                  <i class="bi bi-telephone"></i>
-                </div>
-                <div class="content">
-                  <h4>Phone Number</h4>
-                  <p>+880 1746507822</p>
-                </div>
-              </div>
-
-              <div class="info-item" data-aos="fade-up" data-aos-delay="500">
-                <div class="icon-box">
-                  <i class="bi bi-envelope"></i>
-                </div>
-                <div class="content">
-                  <h4>Email Address</h4>
-                  <p>fnowshad566@gmail.com</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-7">
-            <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
-              <h3>Get In Touch</h3>
-              <p>Interested in collaboration or have a project in mind? Send me a message and let's create something amazing together!</p>
-
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-                <div class="row gy-4">
-
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
-                  </div>
-
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
-                  </div>
-
-                  <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
-                  </div>
-
-                  <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
-                  </div>
-
-                  <div class="col-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                    <button type="submit" class="btn">Send Message</button>
-                  </div>
-
-                </div>
-              </form>
-
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Contact Section -->
-
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>I'm happy to hear from faculty, researchers and anyone working on medical AI or wearable sensing.</p>
+      <dl class="contact-list">
+        <dt>Email</dt><dd><a href="mailto:fnowshad566@gmail.com">fnowshad566@gmail.com</a></dd>
+        <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0006-4834-8307" rel="noopener">0009-0006-4834-8307</a></dd>
+        <dt>ResearchGate</dt><dd><a href="https://www.researchgate.net/profile/Farrdin-Nowshad" rel="noopener">Farrdin-Nowshad</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/FarrdinNowshad" rel="noopener">FarrdinNowshad</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/farrdin-nowshad/" rel="noopener">farrdin-nowshad</a></dd>
+      </dl>
+      <footer>© 2026 Farrdin Nowshad</footer>
+    </section>
   </main>
+</div>
 
-  <footer id="footer" class="footer dark-background">
+<script>
+/* active nav */
+(() => {
+  const links=[...document.querySelectorAll('.nav a')];
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const a=map.get(e.target.id); if(a){a.classList.add('active');} } });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+})();
 
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">Farrdin Nowshad</strong> <span>All Rights Reserved</span></p>
-      </div>
-      <div class="social-links d-flex justify-content-center">
-        <a href="https://linkedin.com/in/farrdin-nowshad" target="_blank"><i class="bi bi-linkedin"></i></a>
-        <a href="https://github.com/farrdinnowshad" target="_blank"><i class="bi bi-github"></i></a>
-        <a href="mailto:fnowshad566@gmail.com"><i class="bi bi-envelope"></i></a>
-        <a href="https://wa.me/8801746507822" target="_blank"><i class="bi bi-whatsapp"></i></a>
-      </div>
-    </div>
+/* project filters */
+(() => {
+  const btns=document.querySelectorAll('.filters button');
+  const items=document.querySelectorAll('.project');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    const f=b.dataset.f;
+    items.forEach(it=>{ it.hidden = !(f==='all' || it.dataset.cat===f); });
+  }));
+})();
 
-  </footer>
+/* Keep running: the game */
+(() => {
+  const wrap=document.getElementById('gameWrap');
+  const cvs=document.getElementById("gameCanvas");
+  const ctx=cvs.getContext('2d');
+  const W=800,H=240,GROUND=204,PX=4;
+  const ov=document.getElementById('ov'), ovTitle=document.getElementById('ovTitle'), ovText=document.getElementById('ovText'), ovBtn=document.getElementById('ovBtn');
+  const hDist=document.getElementById('hDist'), hStab=document.getElementById('hStab'), hBest=document.getElementById('hBest');
+  const COL={h:'#2b1d14',s:'#c98a5c',e:'#0d1220',t:'#ffb547',p:'#4a5d9a',b:'#e6eaf2'};
+  const SPR={
+    run1:["...hhhh...","..hhhhhh..","..hhssss..","..hssses..","...ssss...","....ss....","..tttttt..",".s.tttt.s.","...tttt...","...pppp...","..pp..pp..",".pp....pp.",".p......p.","bb......bb"],
+    run2:["...hhhh...","..hhhhhh..","..hhssss..","..hssses..","...ssss...","....ss....","..tttttt..","..stttts..","...tttt...","...pppp...","....pp....","....pp....","...ppp....","...bbbb..."],
+    jump:["...hhhh...","..hhhhhh..","..hhssss..","..hssses..","...ssss...","s...ss...s",".stttttts.","...tttt...","...tttt...","...pppp...","..pp..pp..","..bp..pb..","..........",".........."],
+    duck:["......hhhh....",".....hhhhhh...","..tttthhssss..",".ttttthsssse..","ptttttt.ssss..","pp.ttttts.....","pp..pp........","bb..bb........"],
+    dead:["..........","..........","..........","..........","..........","..........","..........","...hhhh...","..hhhhhh..",".thhsxsx..","tttssssss.","ttttttpppp","s.ttttpppb","......pp.b"]
+  };
+  COL.x='#ff6e6e';
+  const CLOCK=["..rrrrr..",".rwwwwwr.","rwwwkwwwr","rwwwkwwwr","rwwwkkkwr","rwwwwwwwr","rwwwwwwwr",".rwwwwwr.","..rrrrr.."];
+  const ENV=["rrrrrrrrrrr","rwwwwwwwwwr","rrwwwwwwwrr","rwrwwwwwrwr","rwwrrrrrwwr","rwwwwwwwwwr","rrrrrrrrrrr"];
+  const CLOUD=["....rrrr......","..rrrrrrrr....",".rrrrrrrrrrrr.","rrrrrrrrrrrrrr","rrrrrrrrrrrrrr",".rrrrrrrrrrrr.","...r..r...r...","..r..r...r...."];
+  const BIRD1=["r.........r","rr.......rr",".rr.....rr.","..rrrrrrr..","...rkrrr...","....rrr...."];
+  const BIRD2=["...........","...........","...........","rrrrrrrrrrr","...rkrrr...","....rrr...."];
+  const ORB=["..ggg..",".ggggg.","gg.g.gg","gggg.gg","gg.g.gg",".ggggg.","..ggg.."];
+  const PAL={r:'#ff6e6e',w:'#e6eaf2',k:'#0d1220',a:'#ffb547',g:'#5cd68e'};
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  function spr(rows,x,y,px,pal){
+    for(let r=0;r<rows.length;r++){const row=rows[r];for(let c=0;c<row.length;c++){const ch=row[c];if(ch==='.')continue;ctx.fillStyle=pal[ch];ctx.fillRect(Math.round(x+c*px),Math.round(y+r*px),px,px);}}
+  }
+  function label(t,x,y,color){ctx.font='12px Silkscreen, monospace';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(t,Math.round(x),Math.round(y));}
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <!-- <script src="assets/vendor/aos/aos.js"></script> -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  // scenery
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const stars=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*130,s:Math.random()<.2?3:2}));
+  function makeSkyline(n,minH,maxH,minW,maxW){let x=0;const out=[];while(x<W*2){const w=Math.round(rnd(minW,maxW)/PX)*PX;const h=Math.round(rnd(minH,maxH)/PX)*PX;out.push({x,w,h,win:Math.random()<.6});x+=w+Math.round(rnd(0,3))*PX;}return out;}
+  const far=makeSkyline(0,24,70,20,56), near=makeSkyline(0,12,40,28,72);
 
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-  
-  <!-- Futuristic Effects JS - Disabled for performance -->
-  <!-- <script src="assets/js/futuristic.js"></script> -->
+  let best=0; try{best=+localStorage.getItem('keepRunningBest')||0;}catch(e){}
+  hBest.textContent=best;
 
+  let state='ready', last=0, raf=0, inView=true;
+  let p, obs, speed, dist, stab, nextSpawn, t, scroll, keyJump=false, keyDuck=false, killer='';
+
+  function reset(){
+    p={x:90,y:GROUND-56,vy:0,onGround:true,duck:false,frame:0};
+    obs=[]; speed=330; dist=0; stab=0; nextSpawn=420; t=0; scroll=0; killer='';
+  }
+  reset();
+
+  function spawn(){
+    const r=Math.random();
+    const late=dist>2500;
+    if(r<0.16){ // stability orb
+      const high=Math.random()<.5;
+      obs.push({type:'orb',x:W+10,y:high?GROUND-118:GROUND-54,w:28,h:28});
+    } else if(r<0.42){
+      obs.push({type:'reject',x:W+10,y:GROUND-28,w:44,h:28});
+    } else if(r<0.66){
+      const tall=late&&Math.random()<.4;
+      obs.push({type:'deadline',x:W+10,y:GROUND-(tall?72:36),w:36,h:tall?72:36,tall});
+    } else if(r<0.85){
+      obs.push({type:'failure',x:W+10,y:GROUND-92,w:56,h:32});
+    } else {
+      obs.push({type:'reviewer',x:W+10,y:GROUND-84,w:44,h:24,vx:-60});
+    }
+    const gap=speed*rnd(0.6,1.25)+120;
+    nextSpawn=dist+gap;
+  }
+
+  function jump(){
+    if(state!=='running'){start();return;}
+    if(p.onGround){p.vy=-760;p.onGround=false;}
+  }
+  function start(){
+    reset(); state='running'; ov.hidden=true; wrap.focus({preventScroll:true});
+    last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
+  }
+  function gameOver(){
+    state='over';
+    const m=Math.floor(dist/10);
+    const score=m+stab*25;
+    if(score>best){best=score;try{localStorage.setItem('keepRunningBest',best);}catch(e){}}
+    hBest.textContent=best;
+    const titles={reject:'Desk rejected.',deadline:'The deadline caught you.',failure:'Failure happens.',reviewer:'Reviewer 2 has concerns.'};
+    ovTitle.textContent=titles[killer]||'Ouch.';
+    ovText.textContent=`You ran ${m} m and found stability ${stab} ${stab===1?'time':'times'}. Score ${score}. Press Space or tap to run again.`;
+    ovBtn.textContent='Run again';
+    ov.hidden=false;
+  }
+
+  function update(dt){
+    t+=dt;
+    speed=Math.min(820,330+t*9);
+    const dx=speed*dt; dist+=dx; scroll+=dx;
+    // player
+    p.duck=keyDuck&&p.onGround;
+    if(!p.onGround){
+      p.vy+=(keyDuck?4200:2300)*dt;
+      if(!keyJump&&p.vy<-320)p.vy=-320; // short hop when released early
+      p.y+=p.vy*dt;
+      const floorY=GROUND-56;
+      if(p.y>=floorY){p.y=floorY;p.vy=0;p.onGround=true;}
+    }
+    p.frame+=dt*speed/34;
+    if(dist>=nextSpawn)spawn();
+    // obstacles
+    for(const o of obs){o.x-=dx+(o.vx?(-o.vx)*dt:0);}
+    obs=obs.filter(o=>o.x+o.w>-20&&!o.got);
+    // hitbox
+    const hb=p.duck?{x:p.x+4,y:GROUND-30,w:48,h:30}:{x:p.x+8,y:p.y+4,w:24,h:50};
+    for(const o of obs){
+      const m=o.type==='orb'?0:5;
+      if(hb.x<o.x+o.w-m&&hb.x+hb.w>o.x+m&&hb.y<o.y+o.h-m&&hb.y+hb.h>o.y+m){
+        if(o.type==='orb'){o.got=true;stab++;}
+        else{killer=o.type;gameOver();return;}
+      }
+    }
+    hDist.textContent=Math.floor(dist/10)+' m';
+    hStab.textContent=stab;
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#090d18';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#2a3553';
+    for(const s of stars)ctx.fillRect(s.x,s.y,s.s,s.s);
+    // far skyline
+    const fo=(scroll*0.15)%(W*2);
+    for(const b of far){let x=b.x-fo;if(x+b.w<0)x+=W*2;if(x>W)continue;ctx.fillStyle='#141c31';ctx.fillRect(Math.round(x),GROUND-b.h-26,b.w,b.h+26);}
+    const no=(scroll*0.4)%(W*2);
+    for(const b of near){let x=b.x-no;if(x+b.w<0)x+=W*2;if(x>W)continue;ctx.fillStyle='#1b2540';ctx.fillRect(Math.round(x),GROUND-b.h,b.w,b.h);
+      if(b.win){ctx.fillStyle='#ffb54733';for(let wy=GROUND-b.h+8;wy<GROUND-8;wy+=12)for(let wx=x+6;wx<x+b.w-6;wx+=12)ctx.fillRect(Math.round(wx),wy,4,4);}}
+    // ground
+    ctx.fillStyle='#26304a';ctx.fillRect(0,GROUND,W,2);
+    ctx.fillStyle='#10172a';ctx.fillRect(0,GROUND+2,W,H-GROUND);
+    ctx.fillStyle='#26304a';
+    const go=scroll%48;for(let x=-go;x<W;x+=48){ctx.fillRect(Math.round(x),GROUND+12,16,PX);ctx.fillRect(Math.round(x+26),GROUND+26,8,PX);}
+    // obstacles
+    const flap=Math.floor(t*8)%2;
+    for(const o of obs){
+      if(o.type==='orb'){const bob=Math.sin(t*6+o.x*0.05)*3;spr(ORB,o.x,o.y+bob,PX,PAL);label('stability',o.x+14,o.y-6+bob,'#5cd68e');}
+      else if(o.type==='reject'){spr(ENV,o.x,o.y,PX,PAL);label('REJECTED',o.x+22,o.y-8,'#ff6e6e');}
+      else if(o.type==='deadline'){spr(CLOCK,o.x,o.y,PX,{...PAL,r:'#ffb547'});if(o.tall)spr(CLOCK,o.x,o.y+36,PX,{...PAL,r:'#ffb547'});label('DEADLINE',o.x+18,o.y-8,'#ffb547');}
+      else if(o.type==='failure'){spr(CLOUD,o.x,o.y,PX,PAL);ctx.font='12px Silkscreen, monospace';ctx.textAlign='center';ctx.fillStyle='#0d1220';ctx.fillText('FAIL',o.x+28,o.y+21);label('FAILURE',o.x+28,o.y-8,'#ff6e6e');}
+      else if(o.type==='reviewer'){spr(flap?BIRD2:BIRD1,o.x,o.y,PX,PAL);label('REVIEWER 2',o.x+22,o.y-8,'#ff6e6e');}
+    }
+    // player
+    let s;
+    if(state==='over')s=SPR.dead;
+    else if(!p.onGround)s=SPR.jump;
+    else if(p.duck)s=SPR.duck;
+    else s=(Math.floor(p.frame)%2)?SPR.run2:SPR.run1;
+    const sy=(s===SPR.duck)?GROUND-s.length*PX:p.y;
+    spr(s,p.x,state==='over'?GROUND-56:sy,PX,COL);
+  }
+
+  function loop(now){
+    const dt=Math.min(0.033,(now-last)/1000);last=now;
+    if(state==='running'&&inView&&!document.hidden)update(dt);
+    draw();
+    if(state==='running')raf=requestAnimationFrame(loop);
+  }
+
+  // input
+  const isOurs=()=>state==='running'||wrap.contains(document.activeElement);
+  document.addEventListener('keydown',e=>{
+    if(!isOurs())return;
+    if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();keyJump=true;if(!e.repeat)jump();}
+    else if(['ArrowDown','KeyS'].includes(e.code)){e.preventDefault();keyDuck=true;}
+  });
+  document.addEventListener('keyup',e=>{
+    if(['Space','ArrowUp','KeyW'].includes(e.code))keyJump=false;
+    if(['ArrowDown','KeyS'].includes(e.code))keyDuck=false;
+  });
+  cvs.addEventListener('pointerdown',e=>{e.preventDefault();keyJump=true;jump();});
+  cvs.addEventListener('pointerup',()=>{keyJump=false;});
+  cvs.addEventListener('pointerleave',()=>{keyJump=false;});
+  ovBtn.addEventListener('click',start);
+  const pj=document.getElementById('padJump'), pd=document.getElementById('padDuck');
+  pj.addEventListener('pointerdown',e=>{e.preventDefault();keyJump=true;jump();});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>pj.addEventListener(ev,()=>keyJump=false));
+  pd.addEventListener('pointerdown',e=>{e.preventDefault();keyDuck=true;if(state!=='running')start();});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>pd.addEventListener(ev,()=>keyDuck=false));
+
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView&&state==='running'){last=performance.now();}}).observe(wrap);
+  document.addEventListener('visibilitychange',()=>{last=performance.now();});
+
+  const first=()=>draw();
+  if(document.fonts&&document.fonts.load){document.fonts.load('12px Silkscreen').then(first,first);}else first();
+})();
+</script>
 </body>
-
 </html>
