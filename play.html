@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep running · Farrdin Nowshad</title>
+<meta name="description" content="Keep running: a pixel-art endless runner about PhD application season.">
+<meta property="og:title" content="Keep running · Farrdin Nowshad">
+<meta property="og:description" content="Keep running: a pixel-art endless runner about PhD application season.">
+<meta property="og:image" content="assets/img/profile/profile-640.jpg">
+<meta name="theme-color" content="#120c24">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html">Farrdin Nowshad</a>
+    <nav aria-label="Main">
+    <ul class="menu">
+      <li><a href="research.html">Research</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="play.html" aria-current="page">Play</a></li>
+      <li><a class="cv" href="assets/docs/Farrdin_Nowshad_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1>Keep <em>running</em></h1>
+    <p class="lead">A small game about application season. Jump over rejections and deadlines, duck under failures, and grab stability when you see it.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="game-wrap" id="gameWrap" tabindex="0" aria-label="Keep running game. Space or up arrow to jump, down arrow to duck.">
+      <canvas id="gameCanvas" width="800" height="240"></canvas>
+      <div class="hud" aria-hidden="true"><span>Distance <b id="hDist">0</b></span><span>Stability <b id="hStab">0</b></span><span>Best <b id="hBest">0</b></span></div>
+      <div class="overlay" id="ov">
+        <p class="big" id="ovTitle">Keep running</p>
+        <p id="ovText">Space or ↑ to jump, ↓ to duck. On a phone, tap the game to jump or use the buttons below it.</p>
+        <button class="btn solid" id="ovBtn" type="button">Start running</button>
+      </div>
+    </div>
+    <div class="pad" aria-hidden="true">
+      <button type="button" id="padDuck">Duck</button>
+      <button type="button" id="padJump">Jump</button>
+    </div>
+    <div class="legend">
+      <div class="r"><b>Rejection</b><span>Red envelopes on the ground. Jump.</span></div>
+      <div class="a"><b>Deadline</b><span>Clocks, sometimes stacked. Jump.</span></div>
+      <div class="r"><b>Failure and Reviewer 2</b><span>Coming in at head height. Duck.</span></div>
+      <div class="g"><b>Stability</b><span>Green orbs. Collect them for extra points.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-cta">Working on medical AI or wearable sensing? <a href="mailto:fnowshad566@gmail.com">Write to me.</a></p>
+    <p class="muted">fnowshad566@gmail.com</p>
+    <div class="foot-grid">
+      <div class="foot-links">
+        <a href="https://orcid.org/0009-0006-4834-8307" rel="noopener">ORCID</a>
+        <a href="https://www.researchgate.net/profile/Farrdin-Nowshad" rel="noopener">ResearchGate</a>
+        <a href="https://github.com/FarrdinNowshad" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/farrdin-nowshad/" rel="noopener">LinkedIn</a>
+        <a href="assets/docs/Farrdin_Nowshad_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+      <span>© 2026 Farrdin Nowshad · Dhaka, Bangladesh</span>
+    </div>
+  </div>
+</footer>
+<script>
+{const h=document.querySelector('.site-head');const f=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();}
+</script>
+<script src="assets/js/game.js"></script>
+</body>
+</html>
